@@ -43,6 +43,93 @@ api.get('/usuarios', async (req, res) => {
     }
 })
 
+//CLIENTES
+
+const Clientes = sequelize.define('Clientes', {
+    nome: { type: DataTypes.STRING, allowNull: false },
+    email: { type: DataTypes.STRING, allowNull: false },
+    cpf: { type: DataTypes.STRING, allowNull: false },
+    endereco: { type: DataTypes.STRING, allowNull: false },
+})
+
+api.post('/clientes', async (req, res) => {
+    try {
+        const { nome, email, cpf, endereco } = req.body
+        await Produtos.create({ nome, email, cpf, endereco })
+        res.status(201).json({ mensagem: 'Cliente cadastrado com sucessso!' })
+    } catch (erro) {
+        res.status(400).json({ mensagem: 'Erro ao cadastrar cliente.' })
+    }
+})
+
+api.get('/clientes', async (req, res) => {
+    try {
+        const todosOsClientes = await Clientes.findAll()
+        res.json(todosOsClientes)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar clientes.' })
+    }
+})
+
+
+// PRODUTOS--------------------------------------------------
+const Produtos = sequelize.define('Produtos', {
+    nome: { type: DataTypes.STRING, allowNull: false },
+    quantidade: { type: DataTypes.STRING, allowNull: false },
+    precounitario: { type: DataTypes.STRING, allowNull: false },
+    lote: { type: DataTypes.STRING, allowNull: false },
+})
+
+api.post('/produtos', async (req, res) => {
+    try {
+        const { nome, quantidade, precounitario, lote } = req.body
+        await Produtos.create({ nome, quantidade, precounitario, lote })
+        res.status(201).json({ mensagem: 'Produto cadastrado com sucessso!' })
+    } catch (erro) {
+        res.status(400).json({ mensagem: 'Erro ao cadastrar produto.' })
+    }
+})
+
+api.get('/produtos', async (req, res) => {
+    try {
+        const todosOsProdutos = await Produtos.findAll()
+        res.json(todosOsProdutos)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar produtos.' })
+    }
+})
+
+// FORNECEDORES---------------------------------------------------
+
+const Fornecedores = sequelize.define('Fornecedores', {
+    nome: { type: DataTypes.STRING, allowNull: false },
+    cnpj: { type: DataTypes.STRING, allowNull: false },
+    endereco: { type: DataTypes.STRING, allowNull: false },
+    inscricaoestadual: { type: DataTypes.STRING, allowNull: false },
+})
+
+api.post('/fornecedores', async (req, res) => {
+    try {
+        const { nome, cnpj, endereco, inscricaoestadual } = req.body
+        await Fornecedores.create({ nome, cnpj, endereco, inscricaoestadual })
+        res.status(201).json({ mensagem: 'Fornecedor cadastrado com sucessso!' })
+    } catch (erro) {
+        res.status(400).json({ mensagem: 'Erro ao cadastrar fornecedores.' })
+    }
+})
+
+api.get('/fornecedores', async (req, res) => {
+    try {
+        const todosOsFornecedores = await Produtos.findAll()
+        res.json(todosOsFornecedores)
+    } catch (erro) {
+        res.status(500).json({ mensagem: 'Erro ao buscar fornecedores.' })
+    }
+})
+
+
+
+
 // INICIARNDO O SERVIDOR E CONECTANDO AO BANCO DE DADOS.
 sequelize.sync().then(() => {
     api.listen(port, () => {
