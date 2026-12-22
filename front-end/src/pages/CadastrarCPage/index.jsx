@@ -16,7 +16,7 @@ export default function CadastrarPage() {
     setErro('')
 
     try {
-      await api.post('/usuarios', { nome, email, telefone, cpf, endereco })
+      await api.post('/clientes', { nome, email, cpf, endereco })
       setNome('')
       setEmail('')
       setCpf('')
@@ -31,7 +31,7 @@ export default function CadastrarPage() {
   return (
     <section className='cadastroc-page'>
       <div className='cadastroc-heading'>
-        <span className='cadastroc-eyebrow'>SENAI · BAHIA</span>
+        <span className='cadastroc-eyebrow'>Distribuidora Dendê</span>
         <h1>Cadastrar Cliente</h1>
         <p>Preencha os dados abaixo para adicionar um cliente à lista.</p>
       </div>

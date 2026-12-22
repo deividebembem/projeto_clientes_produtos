@@ -6,7 +6,7 @@ export default function ClientesPage() {
   const [clientes, setClientes] = useState([])
 
   useEffect(() => {
-    async function fetchUsuarios() {
+    async function fetchClientes() {
       try {
         const response = await api.get('/clientes')
         setClientes(response.data)
@@ -22,7 +22,7 @@ export default function ClientesPage() {
     <div className='clientes-page'>
       <div className='clientes-heading'>
         <div>
-          <span className='clientes-eyebrow'>SENAI · BAHIA</span>
+          <span className='clientes-eyebrow'>Distribuidora Dendê</span>
           <h1>Usuários</h1>
           <p>Consulte os clientes cadastrados no sistema.</p>
         </div>
@@ -38,9 +38,6 @@ export default function ClientesPage() {
                 <strong>{clientes.nome}</strong>
                 <a href={`mailto:${clientes.email}`}>{clientes.email}</a>
               </div>
-              <a className='usuario-telefone' href={`tel:${usuario.telefone?.replace(/[^\d+]/g, '')}`}>
-                {clientes.telefone}
-              </a>
               <a href={`cpf:${clientes.cpf}`}>{clientes.cpf}</a>
               <a href={`endereço:${clientes.endereco}`}>{clientes.endereco}</a>
             </li>
