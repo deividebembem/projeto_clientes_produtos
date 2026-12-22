@@ -76,7 +76,7 @@ export default function CadastrarPage() {
           placeholder='Ex.: A2020'
           required
           type='text'
-          value={precounitario}
+          value={lote}
         />
 
         <button type='submit'>Cadastrar Produto</button>
