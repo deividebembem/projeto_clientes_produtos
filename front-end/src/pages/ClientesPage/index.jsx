@@ -6,7 +6,7 @@ export default function ClientesPage() {
   const [clientes, setClientes] = useState([])
 
   useEffect(() => {
-    async function fetchUsuarios() {
+    async function fetchClientes() {
       try {
         const response = await api.get('/clientes')
         setClientes(response.data)

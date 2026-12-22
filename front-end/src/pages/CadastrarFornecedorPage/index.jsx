@@ -16,14 +16,14 @@ export default function CadastrarFonecedorPage() {
     setErro('')
 
     try {
-      await api.post('/usuarios', { nome, cnpj, endereco, inscricaoestadual })
+      await api.post('/Fornecedores', { nome, cnpj, endereco, inscricaoestadual })
       setNome('')
       setCnpj('')
       setEndereco('')
       setEstadual('')
-      setMensagem('Usuário cadastrado com sucesso.')
+      setMensagem('Fornecedor cadastrado com sucesso.')
     } catch (error) {
-      console.error('Erro ao cadastrar usuário:', error)
+      console.error('Erro ao cadastrar fornecedor:', error)
       setErro('Não foi possível cadastrar. Verifique se o servidor está em execução e tente novamente.')
     }
   }
