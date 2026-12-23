@@ -32,14 +32,14 @@ export default function ClientesPage() {
           {clientes.map(cliente => (
             <li className='clientes-card' key={cliente.email}>
               <span className='cliente-avatar' aria-hidden='true'>
-                {clientes.nome?.charAt(0).toUpperCase()}
+                {cliente.nome?.charAt(0).toUpperCase()}
               </span>
               <div className='clientes-info'>
-                <strong>{clientes.nome}</strong>
-                <a href={`mailto:${clientes.email}`}>{clientes.email}</a>
+                <strong>{cliente.nome}</strong>
+                <a href={`mailto:${cliente.email}`}>{cliente.email}</a>
               </div>
-              <a href={`cpf:${clientes.cpf}`}>{clientes.cpf}</a>
-              <a href={`endereço:${clientes.endereco}`}>{clientes.endereco}</a>
+              <a href={`cpf:${cliente.cpf}`}>{cliente.cpf}</a>
+              <a href={`endereço:${cliente.endereco}`}>{cliente.endereco}</a>
             </li>
           ))}
       </ul>

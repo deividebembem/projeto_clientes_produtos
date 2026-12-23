@@ -5,7 +5,7 @@ export default function Cabecalho() {
   return (
     <div className='site-header'>
       <header>
-        <Link className='site-brand' to='/'>Distrubuidora Dendê</Link>
+        <Link className='site-brand' to='/'>Distribuidora Dendê</Link>
         <nav>
           <NavLink to='/lista-usuarios'>Usuários</NavLink>
           <NavLink to='/cadastrar'>Cadastrar</NavLink>

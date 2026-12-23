@@ -9,7 +9,7 @@ export default function Rodape() {
         <p>
           &copy; { anoAtual } Todos os direitos reservados
         </p>
-        <p>SENAI - Bahia</p>
+        <p>Distribuidora Dendê</p>
         </div>
       </footer>
     </div>

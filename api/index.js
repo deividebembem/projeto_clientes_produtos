@@ -108,7 +108,7 @@ const Fornecedores = sequelize.define('Fornecedores', {
     inscricaoestadual: { type: DataTypes.STRING, allowNull: false },
 })
 
-api.post('/fornecedores', async (req, res) => {
+api.post('/Fornecedores', async (req, res) => {
     try {
         const { nome, cnpj, endereco, inscricaoestadual } = req.body
         await Fornecedores.create({ nome, cnpj, endereco, inscricaoestadual })
@@ -118,9 +118,9 @@ api.post('/fornecedores', async (req, res) => {
     }
 })
 
-api.get('/fornecedores', async (req, res) => {
+api.get('/Fornecedores', async (req, res) => {
     try {
-        const todosOsFornecedores = await Produtos.findAll()
+        const todosOsFornecedores = await Fornecedores.findAll()
         res.json(todosOsFornecedores)
     } catch (erro) {
         res.status(500).json({ mensagem: 'Erro ao buscar fornecedores.' })
