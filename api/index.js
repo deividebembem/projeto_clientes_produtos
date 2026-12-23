@@ -55,7 +55,7 @@ const Clientes = sequelize.define('Clientes', {
 api.post('/clientes', async (req, res) => {
     try {
         const { nome, email, cpf, endereco } = req.body
-        await Produtos.create({ nome, email, cpf, endereco })
+        await Clientes.create({ nome, email, cpf, endereco })
         res.status(201).json({ mensagem: 'Cliente cadastrado com sucessso!' })
     } catch (erro) {
         res.status(400).json({ mensagem: 'Erro ao cadastrar cliente.' })

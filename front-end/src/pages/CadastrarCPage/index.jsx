@@ -2,7 +2,7 @@ import './styles.css'
 import { useState } from 'react'
 import api from '../../services/api'
 
-export default function CadastrarPage() {
+export default function CadastrarCPage() {
   const [nome, setNome] = useState('')
   const [email, setEmail] = useState('')
   const [cpf, setCpf] = useState('')
@@ -54,7 +54,7 @@ export default function CadastrarPage() {
           onChange={event => setEmail(event.target.value)}
           placeholder='nome@exemplo.com'
           required
-          type='text'
+          type='email'
           value={email}
         />
 

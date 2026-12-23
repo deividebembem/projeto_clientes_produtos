@@ -23,7 +23,7 @@ export default function ClientesPage() {
       <div className='clientes-heading'>
         <div>
           <span className='clientes-eyebrow'>Distribuidora Dendê</span>
-          <h1>Usuários</h1>
+          <h1>Clientes</h1>
           <p>Consulte os clientes cadastrados no sistema.</p>
         </div>
         <span className='clientes-count'>{clientes.length} {clientes.length === 1 ? 'Clientes' : 'Clientes'}</span>
