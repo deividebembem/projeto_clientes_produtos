@@ -54,7 +54,7 @@ export default function CadastrarPage() {
           onChange={event => setEmail(event.target.value)}
           placeholder='nome@exemplo.com'
           required
-          type='text'
+          type='email'
           value={email}
         />
 
